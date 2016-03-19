@@ -4,7 +4,7 @@ elm-peer-tweet took huge inspiration from [peer-tweet](https://github.com/lmatte
 
 - No base58: peer-tweet encodes the followers hashes with base58, elm-peer-tweet does not. This reduces the hash size from 40 to 20 bytes, but this doesn't bring a lot of advantages, only make it more difficult for others to implement.
 
-- Timestamp is in milliseconds rather than minutes, since milliseconds is the default way of saving a timestamp in many other systems, those tiny saved bytes also does not pay.
+- Timestamp is in milliseconds rather than minutes: milliseconds is the default way of saving a timestamp in many other systems, those tiny saved bytes by using minutes also does not pay, so elm-peer-tweet uses milliseconds.
 
 - Elm handles most of the things, JS is just used for encoding and contacting the DHT network.
 
