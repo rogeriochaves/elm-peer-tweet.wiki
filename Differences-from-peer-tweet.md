@@ -2,7 +2,7 @@ elm-peer-tweet took huge inspiration from [peer-tweet](https://github.com/lmatte
 
 - Followers are a separate structure: on peer-tweet, a follower is an item in the middle of the tweets linked list, this is inefficient because you would have to download all tweets to get someone's following list, [read more about it here](https://github.com/lmatteis/peer-tweet/issues/6). Elm-peer-tweet uses a separated linked list that holds up to 20 followers hashes at a time.
 
-- No base58: peer-tweet encodes the followers hashes with base58, elm-peer-tweet does not. This reduces the hash size from 40 to 20 bytes, but this doesn't bring a lot of advantages, only make it more difficult for others to implement.
+- No base58: peer-tweet encodes the followers hashes with base58, elm-peer-tweet does not. Using base58 would reduce the hash size from 40 to 20 bytes, but this doesn't bring a lot of advantages, only make it more difficult for others to implement.
 
 - Timestamp is in milliseconds rather than minutes: milliseconds is the default way of saving a timestamp in many other systems, those tiny saved bytes by using minutes also does not pay, so elm-peer-tweet uses milliseconds.
 
